@@ -1,33 +1,44 @@
 import React from 'react';
-import Footer from './Footer'; 
+import { HelpCircle, FileText, MessageCircle, ChevronDown } from 'lucide-react';
 
 const SupportPage = () => {
   return (
-    <div className="bg-gray-50 min-h-screen flex flex-col">
+    <div className="bg-[#F8FAFC] min-h-screen flex flex-col font-sans">
+      
       {/* Hero Section */}
-      <div className="bg-teal-900 text-white py-16 px-6 text-center">
-        <h1 className="text-4xl font-serif font-bold mb-4">How can we help?</h1>
-        <p className="text-teal-200 max-w-2xl mx-auto">
-          Our support team is available Mon-Fri, 9am - 6pm to assist with your glass orders.
-        </p>
+      <div className="bg-[#0F5B55] text-white py-20 px-6 text-center relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div className="relative z-10">
+           <h1 className="text-4xl md:text-5xl font-serif font-bold mb-6">How can we help?</h1>
+           <p className="text-[#CCFBF1] text-lg max-w-xl mx-auto mb-8 font-light">Search our knowledge base or get in touch with our expert support team.</p>
+           
+           {/* Search Bar */}
+           <div className="max-w-xl mx-auto relative">
+              <input 
+                type="text" 
+                placeholder="Search for answers (e.g. 'Refunds', 'Shipping')" 
+                className="w-full py-4 pl-6 pr-12 rounded-full text-gray-800 focus:outline-none shadow-lg"
+              />
+              <button className="absolute right-2 top-2 p-2 bg-[#2DD4BF] rounded-full text-[#0F5B55]">
+                 <HelpCircle size={20} />
+              </button>
+           </div>
+        </div>
       </div>
 
-      <div className="flex-1 max-w-6xl mx-auto w-full px-6 py-12 grid md:grid-cols-2 gap-12">
+      <div className="flex-1 max-w-6xl mx-auto w-full px-6 py-16 grid md:grid-cols-2 gap-16">
+        
         {/* Contact Form */}
-        <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
-          <h2 className="text-2xl font-bold text-teal-900 mb-6">Send us a message</h2>
-          <form className="space-y-4">
+        <div className="bg-white p-10 rounded-3xl shadow-sm border border-gray-100">
+          <div className="flex items-center gap-3 mb-8">
+             <div className="p-3 bg-[#E0F2F1] rounded-xl text-[#0F5B55]"><MessageCircle size={24} /></div>
+             <h2 className="text-2xl font-bold text-[#111827]">Submit a Ticket</h2>
+          </div>
+          
+          <form className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
-              <input type="text" className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-teal-500 outline-none" placeholder="John Doe" />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-              <input type="email" className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-teal-500 outline-none" placeholder="john@example.com" />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Issue Type</label>
-              <select className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-teal-500 outline-none">
+              <label className="block text-sm font-bold text-[#111827] mb-2">Issue Type</label>
+              <select className="w-full border border-gray-200 bg-[#F8FAFC] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#0F5B55] outline-none">
                 <option>Order Status</option>
                 <option>Broken/Damaged Item</option>
                 <option>Vendor Inquiry</option>
@@ -35,54 +46,44 @@ const SupportPage = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Message</label>
-              <textarea rows="4" className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-teal-500 outline-none" placeholder="Describe your issue..."></textarea>
+              <label className="block text-sm font-bold text-[#111827] mb-2">Message</label>
+              <textarea rows="5" className="w-full border border-gray-200 bg-[#F8FAFC] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#0F5B55] outline-none resize-none" placeholder="Describe your issue detailedly..."></textarea>
             </div>
-            <button className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 rounded-lg transition-colors">
-              Submit Ticket
+            <button className="w-full bg-[#0F5B55] hover:bg-[#0b4641] text-white font-bold py-3.5 rounded-xl transition-colors shadow-md">
+              Submit Request
             </button>
           </form>
         </div>
 
         {/* FAQs */}
         <div>
-          <h2 className="text-2xl font-bold text-teal-900 mb-6">Frequently Asked Questions</h2>
-          <div className="space-y-4">
-            <details className="group bg-white p-4 rounded-lg shadow-sm border border-gray-100 cursor-pointer">
-              <summary className="font-semibold text-teal-800 flex justify-between items-center">
-                How do I track my glass shipment?
-                <span className="text-teal-500">+</span>
-              </summary>
-              <p className="text-gray-600 mt-3 text-sm leading-relaxed">
-                Once your vendor dispatches the glass, you will receive a tracking link via SMS and Email. You can also check the 'Orders' tab in your dashboard.
-              </p>
-            </details>
+          <div className="flex items-center gap-3 mb-8">
+             <div className="p-3 bg-[#E0F2F1] rounded-xl text-[#0F5B55]"><FileText size={24} /></div>
+             <h2 className="text-2xl font-bold text-[#111827]">Frequently Asked Questions</h2>
+          </div>
 
-            <details className="group bg-white p-4 rounded-lg shadow-sm border border-gray-100 cursor-pointer">
-              <summary className="font-semibold text-teal-800 flex justify-between items-center">
-                What if the glass arrives broken?
-                <span className="text-teal-500">+</span>
-              </summary>
-              <p className="text-gray-600 mt-3 text-sm leading-relaxed">
-                We have a 100% Replacement Guarantee for transit damage. Please take a photo immediately upon delivery and upload it here within 24 hours.
-              </p>
-            </details>
-            
-             <details className="group bg-white p-4 rounded-lg shadow-sm border border-gray-100 cursor-pointer">
-              <summary className="font-semibold text-teal-800 flex justify-between items-center">
-                Can I cancel a custom cut order?
-                <span className="text-teal-500">+</span>
-              </summary>
-              <p className="text-gray-600 mt-3 text-sm leading-relaxed">
-                Custom orders can only be cancelled within 2 hours of placement before the cutting process begins.
-              </p>
-            </details>
+          <div className="space-y-4">
+            {[
+               { q: "How do I track my glass shipment?", a: "Once your vendor dispatches the glass, you will receive a tracking link via SMS and Email. You can also check the 'Orders' tab in your dashboard." },
+               { q: "What if the glass arrives broken?", a: "We have a 100% Replacement Guarantee for transit damage. Please take a photo immediately upon delivery and upload it within 24 hours." },
+               { q: "Can I cancel a custom cut order?", a: "Custom orders can only be cancelled within 2 hours of placement before the cutting process begins." }
+            ].map((faq, i) => (
+               <details key={i} className="group bg-white p-6 rounded-2xl shadow-sm border border-gray-100 cursor-pointer">
+                  <summary className="font-bold text-[#111827] flex justify-between items-center list-none">
+                     {faq.q}
+                     <ChevronDown className="text-[#0F5B55] group-open:rotate-180 transition-transform" size={20} />
+                  </summary>
+                  <p className="text-[#4B5563] mt-4 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                     {faq.a}
+                  </p>
+               </details>
+            ))}
           </div>
           
-          <div className="mt-8 bg-emerald-50 p-6 rounded-xl border border-emerald-100">
-             <h3 className="font-bold text-teal-900">Need urgent help?</h3>
-             <p className="text-teal-700 text-sm mt-1">Call our dedicated support line.</p>
-             <p className="text-2xl font-bold text-teal-600 mt-2">+91 98765 43210</p>
+          <div className="mt-10 bg-[#E0F2F1] p-8 rounded-3xl border border-[#CCFBF1] text-center">
+             <h3 className="font-bold text-[#0F5B55] text-lg">Need urgent help?</h3>
+             <p className="text-[#0F5B55]/80 text-sm mt-2">Call our dedicated support line.</p>
+             <p className="text-3xl font-serif font-bold text-[#0F5B55] mt-3 tracking-wide">+91 98765 43210</p>
           </div>
         </div>
       </div>
